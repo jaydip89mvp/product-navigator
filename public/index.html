@@ -30,12 +30,7 @@
         </div>
         <div class="logo-text">
           <span class="logo-title">Product<span class="highlight">Navigator</span></span>
-          <span class="logo-subtitle">Real-time Cursor Pagination Demo</span>
         </div>
-      </div>
-      <div class="api-status">
-        <span class="status-indicator online"></span>
-        <span class="status-text">PostgreSQL + Prisma Online</span>
       </div>
     </header>
 
@@ -54,48 +49,13 @@
           </div>
         </div>
 
-        <!-- Simulation Tool -->
-        <div class="control-group simulation-group">
-          <label class="control-label">Simulate Production Activity</label>
-          <p class="control-desc">Add 50 new products to the database to test cursor robustness. With offset-based pagination, this would cause duplicate items. With cursor-based pagination, the feed remains clean.</p>
-          <button class="btn btn-primary" id="btn-simulate">
-            <span class="btn-content">
-              <i class="fa-solid fa-bolt"></i> Insert 50 New Products
-            </span>
-            <span class="loader hidden" id="simulate-loader"></span>
-          </button>
-        </div>
 
-        <!-- API Stats/Logs -->
-        <div class="control-group logs-group">
-          <label class="control-label">Interactive Pagination Diagnostics</label>
-          <div class="diag-info">
-            <div class="diag-item">
-              <span class="diag-label">Active Cursor (updatedAt):</span>
-              <span class="diag-value" id="diag-cursor-date">None (First Page)</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Active Cursor (id):</span>
-              <span class="diag-value" id="diag-cursor-id">None</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Page Count / Size:</span>
-              <span class="diag-value" id="diag-page-info">Fetched 0 items</span>
-            </div>
-          </div>
-          <div class="live-logs" id="live-logs">
-            <div class="log-entry system"><i class="fa-solid fa-circle-info"></i> Ready. Select a filter or click load more.</div>
-          </div>
-        </div>
       </section>
 
       <!-- Products Feed -->
       <section class="feed-section">
         <div class="feed-header">
           <h2 class="feed-title">Product Catalog <span class="badge" id="product-count">0 loaded</span></h2>
-          <div class="feed-sorting">
-            <span class="sort-indicator"><i class="fa-solid fa-arrow-down-wide-short"></i> Newest First (updatedAt DESC, id DESC)</span>
-          </div>
         </div>
 
         <!-- Products Grid -->
@@ -116,15 +76,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Notification Toast -->
-  <div class="toast hidden" id="toast">
-    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
-    <div class="toast-content">
-      <div class="toast-title">Success</div>
-      <div class="toast-message" id="toast-message">Inserted 50 products</div>
-    </div>
   </div>
 
   <script src="app.js"></script>

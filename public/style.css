@@ -123,23 +123,6 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-.logo-subtitle {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.api-status {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  padding: 0.5rem 1rem;
-  border-radius: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
 .status-indicator {
   width: 8px;
   height: 8px;
@@ -212,13 +195,6 @@ body {
   color: var(--text-secondary);
   font-weight: 600;
   margin-bottom: 0.75rem;
-}
-
-.control-desc {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 1rem;
 }
 
 /* Categories List */
@@ -327,60 +303,6 @@ body {
 }
 
 /* Diagnostic Box */
-.diag-info {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 0.75rem;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.03);
-}
-
-.diag-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.diag-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.diag-value {
-  font-family: monospace;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  word-break: break-all;
-}
-
-/* Live Logs */
-.live-logs {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 0.75rem;
-  height: 120px;
-  padding: 0.75rem;
-  overflow-y: auto;
-  font-family: monospace;
-  font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.log-entry {
-  display: flex;
-  gap: 0.5rem;
-  line-height: 1.3;
-}
-
-.log-entry.system { color: #38bdf8; }
-.log-entry.success { color: #34d399; }
-.log-entry.query { color: #a78bfa; }
-.log-entry.insert { color: #fbbf24; }
 
 /* Feed Section */
 .feed-section {
@@ -413,16 +335,6 @@ body {
   padding: 0.25rem 0.75rem;
   border-radius: 2rem;
   font-weight: 500;
-}
-
-.feed-sorting {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.sort-indicator i {
-  color: var(--primary);
-  margin-right: 0.3rem;
 }
 
 /* Products Grid */
@@ -605,44 +517,3 @@ body {
   width: 240px;
 }
 
-/* Toast Notification */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  background: rgba(16, 185, 129, 0.95);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1rem 1.5rem;
-  border-radius: 1rem;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-glow);
-  z-index: 1000;
-  transform: translateY(150%);
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.toast.show {
-  transform: translateY(0);
-}
-
-.toast.hidden {
-  display: none;
-}
-
-.toast-icon {
-  font-size: 1.5rem;
-}
-
-.toast-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.toast-message {
-  font-size: 0.85rem;
-  opacity: 0.9;
-}

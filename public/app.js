@@ -5,7 +5,6 @@ const state = {
   cursorId: null,
   limit: 24,
   isLoading: false,
-  isSimulating: false,
   loadedCount: 0
 };
 
@@ -14,16 +13,8 @@ const el = {
   categoriesContainer: document.getElementById('categories-container'),
   productsContainer: document.getElementById('products-container'),
   btnLoadMore: document.getElementById('btn-load-more'),
-  btnSimulate: document.getElementById('btn-simulate'),
   loadMoreLoader: document.getElementById('load-more-loader'),
-  simulateLoader: document.getElementById('simulate-loader'),
-  diagCursorDate: document.getElementById('diag-cursor-date'),
-  diagCursorId: document.getElementById('diag-cursor-id'),
-  diagPageInfo: document.getElementById('diag-page-info'),
-  liveLogs: document.getElementById('live-logs'),
-  productCount: document.getElementById('product-count'),
-  toast: document.getElementById('toast'),
-  toastMessage: document.getElementById('toast-message')
+  productCount: document.getElementById('product-count')
 };
 
 // Initialize App
@@ -39,13 +30,6 @@ function setupEventListeners() {
   el.btnLoadMore.addEventListener('click', () => {
     if (!state.isLoading && state.cursorUpdatedAt) {
       fetchProducts(false);
-    }
-  });
-
-  // Simulate Insertion Button
-  el.btnSimulate.addEventListener('click', () => {
-    if (!state.isSimulating) {
-      simulateInserts();
     }
   });
 
@@ -65,23 +49,10 @@ function setupEventListeners() {
   });
 }
 
-// Write helper to add terminal logs inside UI
+// Write helper to log fetch activity
 function addLog(message, type = 'info') {
   const timestamp = new Date().toLocaleTimeString();
-  const entry = document.createElement('div');
-  entry.className = `log-entry ${type}`;
-  
-  let icon = '<i class="fa-solid fa-angle-right"></i>';
-  if (type === 'system') icon = '<i class="fa-solid fa-circle-info"></i>';
-  if (type === 'success') icon = '<i class="fa-solid fa-check"></i>';
-  if (type === 'query') icon = '<i class="fa-solid fa-magnifying-glass"></i>';
-  if (type === 'insert') icon = '<i class="fa-solid fa-plus-circle"></i>';
-
-  entry.innerHTML = `${icon} <span>[${timestamp}] ${message}</span>`;
-  el.liveLogs.appendChild(entry);
-  
-  // Auto-scroll logs container
-  el.liveLogs.scrollTop = el.liveLogs.scrollHeight;
+  console.log(`[${timestamp}] ${message}`);
 }
 
 // Fetch categories from backend
@@ -172,21 +143,12 @@ async function fetchProducts(resetFeed = false) {
         state.cursorUpdatedAt = nextCursor.updatedAt;
         state.cursorId = nextCursor.id;
         el.btnLoadMore.disabled = false;
-        
-        // Update Diagnostic Board
-        el.diagCursorDate.textContent = nextCursor.updatedAt;
-        el.diagCursorId.textContent = nextCursor.id;
       } else {
         state.cursorUpdatedAt = null;
         state.cursorId = null;
         el.btnLoadMore.disabled = true;
-        
-        el.diagCursorDate.textContent = 'End of data';
-        el.diagCursorId.textContent = 'End of data';
       }
     }
-
-    el.diagPageInfo.textContent = `Total Loaded: ${state.loadedCount}`;
 
   } catch (error) {
     console.error('Error fetching products:', error);
@@ -241,56 +203,4 @@ function renderProducts(products) {
     
     el.productsContainer.appendChild(card);
   });
-}
-
-// Trigger simulation of inserting new products
-async function simulateInserts() {
-  state.isSimulating = true;
-  el.simulateLoader.classList.remove('hidden');
-  el.btnSimulate.disabled = true;
-  addLog('Simulating 50 new product inserts...', 'system');
-
-  try {
-    const response = await fetch('/products/simulate-insert', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ count: 50 })
-    });
-    
-    if (!response.ok) throw new Error('Simulation failed');
-    
-    const result = await response.json();
-    addLog(`Inserted 50 new products in DB! (Sample: ${result.newestProducts.map(p => p.name).slice(0,2).join(', ')})`, 'insert');
-    
-    showToast(`Successfully inserted 50 products!`);
-    
-  } catch (error) {
-    console.error('Error simulating inserts:', error);
-    addLog(`Simulation failed: ${error.message}`, 'system');
-  } finally {
-    state.isSimulating = false;
-    el.simulateLoader.classList.add('hidden');
-    el.btnSimulate.disabled = false;
-  }
-}
-
-// Show Toast Alert
-function showToast(message) {
-  el.toastMessage.textContent = message;
-  el.toast.classList.remove('hidden');
-  
-  // Trigger transition
-  setTimeout(() => {
-    el.toast.classList.add('show');
-  }, 50);
-
-  // Hide toast after 4s
-  setTimeout(() => {
-    el.toast.classList.remove('show');
-    setTimeout(() => {
-      el.toast.classList.add('hidden');
-    }, 400);
-  }, 4000);
 }
