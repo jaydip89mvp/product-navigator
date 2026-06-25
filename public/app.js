@@ -5,6 +5,7 @@ const state = {
   cursorId: null,
   limit: 24,
   isLoading: false,
+  isSimulating: false,
   loadedCount: 0
 };
 
@@ -13,7 +14,9 @@ const el = {
   categoriesContainer: document.getElementById('categories-container'),
   productsContainer: document.getElementById('products-container'),
   btnLoadMore: document.getElementById('btn-load-more'),
+  btnSimulate: document.getElementById('btn-simulate'),
   loadMoreLoader: document.getElementById('load-more-loader'),
+  simulateLoader: document.getElementById('simulate-loader'),
   productCount: document.getElementById('product-count')
 };
 
@@ -32,6 +35,15 @@ function setupEventListeners() {
       fetchProducts(false);
     }
   });
+
+  // Simulation Button
+  if (el.btnSimulate) {
+    el.btnSimulate.addEventListener('click', () => {
+      if (!state.isSimulating) {
+        simulateInserts();
+      }
+    });
+  }
 
   // Category Filtering Event Delegation
   el.categoriesContainer.addEventListener('click', (event) => {
@@ -203,4 +215,36 @@ function renderProducts(products) {
     
     el.productsContainer.appendChild(card);
   });
+}
+
+// Trigger simulation of inserting new products
+async function simulateInserts() {
+  if (state.isSimulating) return;
+  state.isSimulating = true;
+  el.btnSimulate.disabled = true;
+  if (el.simulateLoader) el.simulateLoader.classList.remove('hidden');
+  addLog('Simulating 50 new product inserts...', 'system');
+
+  try {
+    const response = await fetch('/products/simulate-insert', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ count: 50 })
+    });
+
+    if (!response.ok) throw new Error('Simulation failed');
+
+    const result = await response.json();
+    addLog(`Inserted 50 new products in DB! (Sample: ${result.newestProducts.map(p => p.name).slice(0,2).join(', ')})`, 'system');
+    fetchProducts(true);
+  } catch (error) {
+    console.error('Error simulating inserts:', error);
+    addLog(`Simulation failed: ${error.message}`, 'system');
+  } finally {
+    state.isSimulating = false;
+    el.btnSimulate.disabled = false;
+    if (el.simulateLoader) el.simulateLoader.classList.add('hidden');
+  }
 }

@@ -49,7 +49,14 @@
           </div>
         </div>
 
-
+        <div class="control-group simulation-group">
+          <label class="control-label">Simulate Production Activity</label>
+          <p class="control-desc">Add 50 new products to the database to test cursor robustness in the live feed.</p>
+          <button class="btn btn-primary" id="btn-simulate">
+            <span class="btn-content"><i class="fa-solid fa-bolt"></i> Insert 50 New Products</span>
+            <span class="loader hidden" id="simulate-loader"></span>
+          </button>
+        </div>
       </section>
 
       <!-- Products Feed -->
