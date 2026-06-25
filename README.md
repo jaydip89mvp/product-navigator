@@ -3,8 +3,7 @@
 A fast, robust, and beautiful product catalog browser demonstrating **cursor-based pagination** on a database of 200,000 products. This project is built using the recommended stack: **Node.js, Express, Prisma ORM, and Neon PostgreSQL**, and is designed to handle concurrent database inserts smoothly without duplication or skipped entries.
 
 ## 🚀 Live Demo & Repository
-* **GitHub Repository:** `[Insert Repo URL]`
-* **Live Hosted API/UI:** `[Insert Live URL]`
+* **Live Hosted API/UI:** `https://product-navigator.onrender.com/`
 
 ---
 
